@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Suprise Date for Sweta 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap 5 CDN -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Optional: particles.js background (uncomment later if needed)
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  -->
+
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #ffd6f2 0%, #ffe6ff 35%, #ffc0cb 60%, #ff9fd5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b244a;
+    }
+
+    .date-container {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      box-shadow: 0 20px 45px rgba(255, 105, 180, 0.25);
+      padding: 32px 24px 36px;
+      max-width: 900px;
+      width: 95%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .date-container::before,
+    .date-container::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(20px);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .date-container::before {
+      width: 240px;
+      height: 240px;
+      background: #ffb6c1;
+      top: -60px;
+      right: -40px;
+    }
+
+    .date-container::after {
+      width: 260px;
+      height: 260px;
+      background: #ffe4f7;
+      bottom: -80px;
+      left: -40px;
+    }
+
+    .main-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+      color: #d63384;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #6c2b5a;
+      margin-bottom: 26px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .date-card {
+      position: relative;
+      background: linear-gradient(145deg, #ffe4f4 0%, #ffd1ec 50%, #ffc0e3 100%);
+      border-radius: 20px;
+      border: 2px solid rgba(255, 182, 193, 0.8);
+      padding: 18px 16px 20px;
+      cursor: pointer;
+      box-shadow:
+        0 12px 24px rgba(214, 51, 132, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .date-card::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      right: -25%;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 60%);
+      opacity: 0.75;
+      transform: rotate(18deg);
+    }
+
+    .date-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow:
+        0 16px 36px rgba(214, 51, 132, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+    }
+
+    .date-card.selected {
+      border-color: #d63384;
+      box-shadow:
+        0 0 0 2px rgba(214, 51, 132, 0.6),
+        0 18px 36px rgba(214, 51, 132, 0.45);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      color: #d63384;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card-number {
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: rgba(214, 51, 132, 0.3);
+    }
+
+    .card-cta {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #b32266;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .card-details {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #4b244a;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      animation: fadeInUp 0.25s ease-out;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #89265c;
+      margin-bottom: 4px;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: #7a3d67;
+      margin-bottom: 8px;
+    }
+
+    .card-details span.step-label {
+      font-weight: 600;
+      color: #d63384;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #7b5476;
+      margin-top: 18px;
+    }
+
+    .heart-divider {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #d63384;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Optional particle background
+  <div id="particles-js"></div>
+  -->
+
+  <div class="date-container">
+    <div class="heart-divider">✧･ﾟ: *✧･ﾟ:*  💕  *:･ﾟ✧*:･ﾟ✧</div>
+    <h1 class="main-title">Suprise Date for Sweta 💌</h1>
+    <p class="subtitle">Please choose your surprise card, madam 🤭✨</p>
+
+    <div class="card-grid">
+      <!-- Card 1 -->
+      <div class="date-card" data-card="1">
+        <div class="card-badge">Option A</div>
+        <div class="card-number">01</div>
+        <div class="card-cta">Tap to reveal this date ✨</div>
+
+        <div class="card-details">
+          <div class="card-title">Soft Glam & Cafe Vibes 💅🍜</div>
+          <div class="card-subtitle">Perfect for a pamper-me, pretty-day mood. ✨</div>
+          <p>
+            <span class="step-label">Step 1:</span>
+            Get new gel extension nails and make those hands extra cute 💖.
+          </p>
+          <p>
+            <span class="step-label">Step 2:</span>
+            Head to Seven Sisters Cafe for cozy Asian food and long talk time 🥢🤍.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="date-card" data-card="2">
+        <div class="card-badge">Option B</div>
+        <div class="card-number">02</div>
+        <div class="card-cta">Tap to reveal this date ✨</div>
+
+        <div class="card-details">
+          <div class="card-title">Royal & Spiritual Stroll 👑🕉️</div>
+          <div class="card-subtitle">For the explore-the-city-together mood. 🥰</div>
+          <p>
+            <span class="step-label">Step 1:</span>
+            Wander around Chowmahalla Palace and click aesthetic royal pictures 📸🏰.
+          </p>
+          <p>
+            <span class="step-label">Step 2:</span>
+            Visit ISKCON Temple, Abids for peaceful, calm time together 🙏💗.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="date-card" data-card="3">
+        <div class="card-badge">Option C</div>
+        <div class="card-number">03</div>
+        <div class="card-cta">Tap to reveal this date ✨</div>
+
+        <div class="card-details">
+          <div class="card-title">Cozy Home & Future Plans 🛋️🎬</div>
+          <div class="card-subtitle">For the comfy, all-to-ourselves mood. 🤍</div>
+          <p>
+            <span class="step-label">Step 1:</span>
+            Binge-watch Stranger Things at home with cute snacks and cozy cuddles 🍿🫶.
+          </p>
+          <p>
+            <span class="step-label">Step 2:</span>
+            Have quality chill time, eat good food, and apply for your passport together 🌯📄✨.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      Once you pick a card, that’s our next adventure together… no changing 👀💘
+    </p>
+  </div>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const cards = document.querySelectorAll(".date-card");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const alreadySelected = card.classList.contains("selected");
+
+        // Reset all cards
+        cards.forEach((c) => {
+          c.classList.remove("selected");
+          const details = c.querySelector(".card-details");
+          if (details) details.style.display = "none";
+        });
+
+        // If this card was not open, open it now
+        if (!alreadySelected) {
+          card.classList.add("selected");
+          const details = card.querySelector(".card-details");
+          if (details) details.style.display = "block";
+        }
+      });
+    });
+
+    // Optional particles.js init (if you uncomment the script + div above)
+    /*
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 80 },
+        color: { value: ["#ff9fd5", "#ffb6c1", "#ffffff"] },
+        opacity: { value: 0.7 },
+        size: { value: 3 },
+        line_linked: { enable: true, distance: 120, color: "#ff9fd5", opacity: 0.4, width: 1 },
+        move: { enable: true, speed: 2 }
+      },
+      interactivity: {
+        events: { onhover: { enable: true, mode: "repulse" } }
+      }
+    });
+    */
+  </script>
+</body>
+</html>
